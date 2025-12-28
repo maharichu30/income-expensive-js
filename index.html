@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Income Expense Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gradient-to-r from-indigo-200 to-white-200 min-h-screen flex items-center justify-center">
+    <div class="bg-white w-full max-w-md rounded-xl shadow-lg p-6">
+      <h1 class="text-2xl font-bold text-center text-indigo-600 mb-4">
+        💰 Income & Expense Calculator
+      </h1>
+
+      <!-- overall count -->
+      <div class="grid grid-cols-3 gap-2 text-center mb-4">
+        <div class="bg-green-100 p-2 rounded">
+          <p class="text-sm text-gray-600">Income</p>
+          <p class="font-bold text-green-700">
+            ₹<span id="totalIncome">0</span>
+          </p>
+        </div>
+        <div class="bg-red-100 p-2 rounded">
+          <p class="text-sm text-gray-600">Expense</p>
+          <p class="font-bold text-red-700">
+            ₹<span id="totalExpense">0</span>
+          </p>
+        </div>
+        <div class="bg-blue-100 p-2 rounded">
+          <p class="text-sm text-gray-600">Balance</p>
+          <p class="font-bold text-blue-700">₹<span id="balance">0</span></p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="entryForm" class="space-y-3">
+        <input
+          type="text"
+          id="description"
+          placeholder="Description"
+          class="w-full border p-2 rounded focus:outline-indigo-400"
+          required
+        />
+
+        <input
+          type="number"
+          id="amount"
+          placeholder="Amount"
+          class="w-full border p-2 rounded focus:outline-indigo-400"
+          required
+        />
+
+        <select id="type" class="w-full border p-2 rounded">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+
+        <div class="flex gap-2">
+          <button
+            type="submit"
+            class="flex-1 bg-indigo-500 text-white py-2 rounded hover:bg-indigo-600"
+          >
+            Add
+          </button>
+          <button
+            type="button"
+            id="resetBtn"
+            class="flex-1 bg-gray-400 text-white py-2 rounded hover:bg-gray-500"
+          >
+            Reset
+          </button>
+        </div>
+      </form>
+
+      <!-- Filters -->
+      <div class="flex justify-around my-4">
+        <label class="flex items-center gap-1">
+          <input type="radio" name="filter" value="all" checked />
+          All
+        </label>
+        <label class="flex items-center gap-1 text-green-600">
+          <input type="radio" name="filter" value="income" />
+          Income
+        </label>
+        <label class="flex items-center gap-1 text-red-600">
+          <input type="radio" name="filter" value="expense" />
+          Expense
+        </label>
+      </div>
+
+      <!-- List -->
+      <ul id="entryList" class="space-y-2"></ul>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
